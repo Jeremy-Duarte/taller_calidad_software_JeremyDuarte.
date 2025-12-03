@@ -54,8 +54,12 @@
                             @csrf
 
                             <x-dropdown-link :href="route('logout')"
-                                    onclick="event.preventDefault();
-                                                this.closest('form').submit();">
+                                onclick="event.preventDefault(); this.closest('form').submit();"
+                                onkeydown="if (event.key === 'Enter' || event.key === ' ') { 
+                                    event.preventDefault(); 
+                                    this.closest('form').submit(); 
+                                }"
+                                tabindex="0">            
                                 {{ __('Log Out') }}
                             </x-dropdown-link>
                         </form>
