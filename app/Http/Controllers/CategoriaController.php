@@ -7,7 +7,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class CategoriaController extends Controller
-{
+{   
+    private const DATE_FORMAT = 'd/m/Y H:i';
+
     public function index(Request $request)
     {
         $query = Categoria::query();
@@ -123,9 +125,9 @@ class CategoriaController extends Controller
                 'descripcion' => $categoria->descripcion,
                 'productos_count' => $categoria->productos->count(),
                 'productos_activos_count' => $categoria->productos->where('disponibilidad', true)->where('stock', '>', 0)->count(),
-                'created_at' => $categoria->created_at->format('d/m/Y H:i'),
-                'updated_at' => $categoria->updated_at->format('d/m/Y H:i'),
-                'deleted_at' => $categoria->deleted_at ? $categoria->deleted_at->format('d/m/Y H:i') : null,
+                'created_at' => $categoria->created_at->format(self::DATE_FORMAT),
+                'updated_at' => $categoria->updated_at->format(self::DATE_FORMAT),
+                'deleted_at' => $categoria->deleted_at ? $categoria->deleted_at->format(self::DATE_FORMAT) : null,
                 'productos' => $categoria->productos->map(function($producto) {
                     return [
                         'nombre_producto' => $producto->nombre_producto,
