@@ -1,5 +1,4 @@
 <?php
-// database/seeders/ProductosSeeder.php
 
 namespace Database\Seeders;
 
@@ -12,19 +11,18 @@ class ProductosSeeder extends Seeder
 {
     public function run()
     {
+        $this->crearProductosCelulares();
+        $this->crearProductosHogar();
+    }
+
+    private function crearProductosCelulares(): void
+    {
         $categoriaCelulares = Categoria::where('nombre', 'Smartphones')->first();
-        $categoriaHogar = Categoria::where('nombre', 'Electrodomésticos')->first();
-
-        $samsung = Marca::where('nombre', 'Samsung')->first();
-        $apple = Marca::where('nombre', 'Apple')->first();
-        $xiaomi = Marca::where('nombre', 'Xiaomi')->first();
-
-        $productos = [
-            [
+        
+        $productosCelulares = [
+            $this->crearProductoSamsung($categoriaCelulares->id_categoria, [
                 'referencia' => 'SM-S928BZASEUC',
                 'nombre_producto' => 'Samsung Galaxy S25 Ultra',
-                'marca_id' => $samsung->id_marca,
-                'categoria_id' => $categoriaCelulares->id_categoria,
                 'altura' => 16.5,
                 'largo' => 7.8,
                 'ancho' => 0.8,
@@ -34,13 +32,10 @@ class ProductosSeeder extends Seeder
                 'precio' => 1299.99,
                 'moneda' => 'USD',
                 'stock' => 25,
-                'disponibilidad' => true,
-            ],
-            [
+            ]),
+            $this->crearProductoSamsung($categoriaCelulares->id_categoria, [
                 'referencia' => 'SM-A546EZASEUC',
                 'nombre_producto' => 'Samsung Galaxy A55 5G',
-                'marca_id' => $samsung->id_marca,
-                'categoria_id' => $categoriaCelulares->id_categoria,
                 'altura' => 15.8,
                 'largo' => 7.6,
                 'ancho' => 0.8,
@@ -50,13 +45,10 @@ class ProductosSeeder extends Seeder
                 'precio' => 449.99,
                 'moneda' => 'USD',
                 'stock' => 50,
-                'disponibilidad' => true,
-            ],
-            [
+            ]),
+            $this->crearProductoSamsung($categoriaCelulares->id_categoria, [
                 'referencia' => 'SM-F956BZKEUEU',
                 'nombre_producto' => 'Samsung Galaxy Z Fold6',
-                'marca_id' => $samsung->id_marca,
-                'categoria_id' => $categoriaCelulares->id_categoria,
                 'altura' => 15.9,
                 'largo' => 6.9,
                 'ancho' => 1.3,
@@ -66,13 +58,10 @@ class ProductosSeeder extends Seeder
                 'precio' => 1799.99,
                 'moneda' => 'USD',
                 'stock' => 15,
-                'disponibilidad' => true,
-            ],
-            [
+            ]),
+            $this->crearProductoApple($categoriaCelulares->id_categoria, [
                 'referencia' => 'MLXY3BZ/A',
                 'nombre_producto' => 'iPhone 16 Pro',
-                'marca_id' => $apple->id_marca,
-                'categoria_id' => $categoriaCelulares->id_categoria,
                 'altura' => 14.7,
                 'largo' => 7.1,
                 'ancho' => 0.8,
@@ -82,13 +71,10 @@ class ProductosSeeder extends Seeder
                 'precio' => 1199.99,
                 'moneda' => 'USD',
                 'stock' => 30,
-                'disponibilidad' => true,
-            ],
-            [
+            ]),
+            $this->crearProductoApple($categoriaCelulares->id_categoria, [
                 'referencia' => 'MN9X3BZ/A',
                 'nombre_producto' => 'iPhone 16',
-                'marca_id' => $apple->id_marca,
-                'categoria_id' => $categoriaCelulares->id_categoria,
                 'altura' => 14.8,
                 'largo' => 7.2,
                 'ancho' => 0.8,
@@ -98,13 +84,10 @@ class ProductosSeeder extends Seeder
                 'precio' => 899.99,
                 'moneda' => 'USD',
                 'stock' => 45,
-                'disponibilidad' => true,
-            ],
-            [
+            ]),
+            $this->crearProductoXiaomi($categoriaCelulares->id_categoria, [
                 'referencia' => 'XIAO-15PRO-256',
                 'nombre_producto' => 'Xiaomi 15 Pro',
-                'marca_id' => $xiaomi->id_marca,
-                'categoria_id' => $categoriaCelulares->id_categoria,
                 'altura' => 15.3,
                 'largo' => 7.2,
                 'ancho' => 0.8,
@@ -114,13 +97,10 @@ class ProductosSeeder extends Seeder
                 'precio' => 899.99,
                 'moneda' => 'USD',
                 'stock' => 35,
-                'disponibilidad' => true,
-            ],
-            [
+            ]),
+            $this->crearProductoXiaomi($categoriaCelulares->id_categoria, [
                 'referencia' => 'XIAO-RN14-128',
                 'nombre_producto' => 'Xiaomi Redmi Note 14',
-                'marca_id' => $xiaomi->id_marca,
-                'categoria_id' => $categoriaCelulares->id_categoria,
                 'altura' => 16.2,
                 'largo' => 7.5,
                 'ancho' => 0.8,
@@ -130,13 +110,20 @@ class ProductosSeeder extends Seeder
                 'precio' => 249.99,
                 'moneda' => 'USD',
                 'stock' => 75,
-                'disponibilidad' => true,
-            ],
-            [
+            ]),
+        ];
+
+        $this->guardarProductos($productosCelulares);
+    }
+
+    private function crearProductosHogar(): void
+    {
+        $categoriaHogar = Categoria::where('nombre', 'Electrodomésticos')->first();
+        
+        $productosHogar = [
+            $this->crearProductoSamsung($categoriaHogar->id_categoria, [
                 'referencia' => 'SMS-BESPOKE-FRIDGE',
                 'nombre_producto' => 'Samsung Bespoke AI Refrigerator',
-                'marca_id' => $samsung->id_marca,
-                'categoria_id' => $categoriaHogar->id_categoria,
                 'altura' => 178.5,
                 'largo' => 91.2,
                 'ancho' => 73.7,
@@ -146,13 +133,10 @@ class ProductosSeeder extends Seeder
                 'precio' => 3299.99,
                 'moneda' => 'USD',
                 'stock' => 8,
-                'disponibilidad' => true,
-            ],
-            [
+            ]),
+            $this->crearProductoSamsung($categoriaHogar->id_categoria, [
                 'referencia' => 'SMS-BESPOKE-WASHER',
                 'nombre_producto' => 'Samsung Bespoke AI Lavadora',
-                'marca_id' => $samsung->id_marca,
-                'categoria_id' => $categoriaHogar->id_categoria,
                 'altura' => 85.0,
                 'largo' => 60.0,
                 'ancho' => 65.0,
@@ -162,13 +146,10 @@ class ProductosSeeder extends Seeder
                 'precio' => 899.99,
                 'moneda' => 'USD',
                 'stock' => 12,
-                'disponibilidad' => true,
-            ],
-            [
+            ]),
+            $this->crearProductoXiaomi($categoriaHogar->id_categoria, [
                 'referencia' => 'XIAO-ROBOT-VACUUM',
                 'nombre_producto' => 'Xiaomi Robot Aspirador',
-                'marca_id' => $xiaomi->id_marca,
-                'categoria_id' => $categoriaHogar->id_categoria,
                 'altura' => 9.6,
                 'largo' => 35.3,
                 'ancho' => 35.3,
@@ -178,10 +159,47 @@ class ProductosSeeder extends Seeder
                 'precio' => 299.99,
                 'moneda' => 'USD',
                 'stock' => 20,
-                'disponibilidad' => true,
-            ]
+            ]),
         ];
 
+        $this->guardarProductos($productosHogar);
+    }
+
+    private function crearProductoSamsung(int $categoriaId, array $datos): array
+    {
+        $samsung = Marca::where('nombre', 'Samsung')->first();
+        
+        return array_merge($datos, [
+            'marca_id' => $samsung->id_marca,
+            'categoria_id' => $categoriaId,
+            'disponibilidad' => true,
+        ]);
+    }
+
+    private function crearProductoApple(int $categoriaId, array $datos): array
+    {
+        $apple = Marca::where('nombre', 'Apple')->first();
+        
+        return array_merge($datos, [
+            'marca_id' => $apple->id_marca,
+            'categoria_id' => $categoriaId,
+            'disponibilidad' => true,
+        ]);
+    }
+
+    private function crearProductoXiaomi(int $categoriaId, array $datos): array
+    {
+        $xiaomi = Marca::where('nombre', 'Xiaomi')->first();
+        
+        return array_merge($datos, [
+            'marca_id' => $xiaomi->id_marca,
+            'categoria_id' => $categoriaId,
+            'disponibilidad' => true,
+        ]);
+    }
+
+    private function guardarProductos(array $productos): void
+    {
         foreach ($productos as $producto) {
             Producto::create($producto);
         }
